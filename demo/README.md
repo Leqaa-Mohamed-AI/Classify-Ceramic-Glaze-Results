@@ -1,24 +1,19 @@
-# Ceramic Glaze AI Predictor – Demo
+# Glaze prediction demo (Streamlit)
 
-This directory contains the application demo files for the Ceramic Glaze AI Predictor project.
+Predicts color family, RGB color, surface finish and transparency of a glaze from its recipe chemistry,
+firing cone range and firing atmosphere. Uses the four trained models of the project.
 
-## Contents
-
-- `app.py`: Streamlit application for interacting with the trained machine learning models.
-- `requirements.txt`: Required Python dependencies.
-- `sample_recipes.csv`: Sample ceramic glaze recipes for testing predictions.
-- `models/`: Trained machine learning models stored in Joblib format.
-
-## Run Locally
-
-Install the required dependencies:
-
-```bash
-pip install -r requirements.txt
+## Run
 ```
-
-Run the Streamlit application:
-
-```bash
+pip install -r requirements.txt
 streamlit run app.py
 ```
+
+## Files
+- `app.py`: the web app.
+- `models/`: the saved models and label encoders (`*.joblib`) created by the modeling notebooks.
+  Put these files in a folder named `models` next to `app.py`.
+- `sample_recipes.csv`: 25 glazes from the test set (48 feature columns) to try in the "Batch Prediction" page.
+
+UMF values are computed from the oxide percentages with the standard Unity Molecular Formula
+(checked against the UMF columns of the training data).
